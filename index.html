@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>tudre</title>
+  <title>Tudor Constantinescu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
@@ -50,26 +50,17 @@
     .name {
       grid-column: 2;
       grid-row: 1;
-      display: flex;
-      align-items: flex-end;
-      gap: 0.75rem;
       margin: 0;
-      min-height: 5rem;
+      max-width: 100%;
       font-family: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
-      font-size: 5rem;
+      font-size: clamp(2.45rem, 7.2vw, 5rem);
       font-weight: 400;
       font-optical-sizing: auto;
       font-variation-settings: "opsz" 72, "wght" 400;
-      line-height: 0.88;
-      letter-spacing: -0.025em;
-    }
-
-    .name-rule {
-      width: 2.15em;
-      height: 1px;
-      margin-bottom: 0.085em;
-      background: var(--gloss);
-      flex: none;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+      overflow-wrap: normal;
     }
 
     .gloss {
@@ -182,9 +173,9 @@
     .fields {
       position: relative;
       z-index: 1;
-      margin-top: 0.9rem;
+      margin-top: 1.15rem;
       margin-left: 1.65rem;
-      max-width: 6.85rem;
+      max-width: calc(100% - 1.65rem);
     }
 
     .field {
@@ -247,8 +238,117 @@
       letter-spacing: 0.12em;
     }
 
-    .name .yet {
-      margin-bottom: 0.12em;
+    .prose {
+      margin: 0;
+      max-width: 38rem;
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .prose + .prose {
+      margin-top: 0.7rem;
+    }
+
+    .measure {
+      display: grid;
+      grid-template-columns: 10.5rem minmax(0, 1fr);
+      column-gap: 1rem;
+      row-gap: 0.35rem;
+      margin: 0.75rem 0 0;
+      padding: 0;
+    }
+
+    .measure dt,
+    .measure dd {
+      margin: 0;
+    }
+
+    .measure dt {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      line-height: 1.35;
+      padding-top: 0.18rem;
+    }
+
+    .measure dd {
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    a:any-link {
+      color: var(--ink);
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.12em;
+      text-decoration-color: currentColor;
+      transition: text-underline-offset 200ms ease-out;
+    }
+
+    a:any-link:hover {
+      text-underline-offset: 0.24em;
+    }
+
+    a:focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .entry {
+      margin: 0 0 2.4rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-title {
+      margin: 0 0 0.55rem;
+      font-family: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      font-optical-sizing: auto;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .memorable {
+      margin: 0 0 0.85rem;
+      font-family: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      font-optical-sizing: auto;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .skill-list,
+    .reach-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skill-list li,
+    .reach-list li {
+      margin: 0 0 0.45rem;
+    }
+
+    .skill-list li:last-child,
+    .reach-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-name {
+      display: inline-block;
+      min-width: 6.5rem;
+      margin-right: 0.75rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
     }
 
     .record {
@@ -259,7 +359,7 @@
       margin-top: 2.3rem;
     }
 
-    .status .blank {
+    .settle {
       animation: settle 400ms ease-out 1 both;
     }
 
@@ -281,8 +381,7 @@
       }
 
       .name {
-        font-size: 3.15rem;
-        min-height: 3.15rem;
+        font-size: clamp(2.35rem, 11vw, 3.25rem);
       }
 
       .gloss {
@@ -306,13 +405,22 @@
         height: 1.55rem;
       }
 
-      .fields {
-        max-width: 16rem;
+      .measure {
+        grid-template-columns: 1fr;
+        row-gap: 0.15rem;
+      }
+
+      .measure dt {
+        padding-top: 0.55rem;
+      }
+
+      .measure dt:first-child {
+        padding-top: 0;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .status .blank {
+      .settle {
         animation: none;
         transform: none;
       }
@@ -324,15 +432,20 @@
       .project-title:hover {
         text-underline-offset: 0.08em;
       }
+
+      a:any-link:hover {
+        text-underline-offset: 0.12em;
+      }
+
+      a:any-link {
+        transition: none;
+      }
     }
   </style>
 </head>
 <body>
   <div class="page">
-    <h1 class="name">
-      <span class="name-rule" aria-hidden="true"></span>
-      <span class="yet">not yet</span>
-    </h1>
+    <h1 class="name">Tudor Constantinescu</h1>
 
     <p class="gloss">
       <span class="hair" aria-hidden="true"></span>
@@ -357,14 +470,28 @@
             </div>
           </div>
           <div class="fields">
-            <p class="field">
-              <span class="k">Description</span>
-              <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
-            </p>
-            <p class="field status">
-              <span class="k">Status</span>
-              <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
-            </p>
+            <div class="field">
+              <p class="k">Description</p>
+              <p class="prose">On-device AI voice assistant. Runs fully offline on an NVIDIA Jetson Orin Nano (8 GB), with a carrier board designed in Altium. Pipeline: Silero VAD, then WhisperTRT, then Qwen3.5-4B (llama.cpp, CUDA), then Piper TTS. Privacy is built into the architecture. There is no network path for audio to leave the device.</p>
+            </div>
+            <div class="field status">
+              <p class="k">Status</p>
+              <div class="settle">
+                <p class="prose">Active development. Targeting a16z speedrun SR009.</p>
+                <dl class="measure">
+                  <dt>Speech recognition</dt>
+                  <dd>160 ms on 2 s of audio</dd>
+                  <dt>Text-to-speech</dt>
+                  <dd>342 ms (P99)</dd>
+                  <dt>Language model</dt>
+                  <dd>13–16 tokens/s</dd>
+                  <dt>Time to first audio</dt>
+                  <dd>2,051 ms, against a 700 ms target. The target was missed.</dd>
+                </dl>
+                <p class="prose">A measured bottleneck, and a planned speculative-decoding experiment with a go/no-go threshold set in advance.</p>
+                <p class="prose">Benchmark: at least 20 turns, temperature 0, first turn dropped from the averages. Engineering-notebook discipline.</p>
+              </div>
+            </div>
             <p class="field">
               <span class="k">Link</span>
               <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
@@ -386,7 +513,7 @@
             </p>
             <p class="field status">
               <span class="k">Status</span>
-              <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
+              <span class="blank settle"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
             </p>
             <p class="field">
               <span class="k">Link</span>
@@ -396,19 +523,87 @@
         </article>
       </section>
 
-      <section class="record" aria-labelledby="education-label">
-        <h2 id="education-label" class="label">Education</h2>
-        <p class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></p>
+      <section class="record" aria-labelledby="projects-label">
+        <h2 id="projects-label" class="label">Projects</h2>
+
+        <article class="entry">
+          <h3 class="entry-title">HandiDoor</h3>
+          <p class="prose">Hands-free automatic door opener, from an internship. Taken from prototype to MVP. ESP32, H-bridge motor control with encoder feedback, stall detection, and a teach mode that remembers the door’s travel. Bluetooth wakes the system. Ultra-wideband measures distance. The door opens when close.</p>
+          <p class="field">
+            <span class="k">Link</span>
+            <a href="https://handidoor.com/">handidoor.com</a>
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3 class="entry-title">Able Physics</h3>
+          <p class="prose">Mobility-device sensor. Sensing for a smart cane that measures load and gait, detects when the cane is dropped, and sends a Bluetooth alert.</p>
+          <p class="field">
+            <span class="k">Status</span>
+            <span class="prose">In progress, 2026–27.</span>
+          </p>
+          <p class="field">
+            <span class="k">Link</span>
+            <a href="https://ablephysics.com/">ablephysics.com</a>
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3 class="entry-title">Rope Walker</h3>
+          <p class="prose">Rope-climbing robot, team project. Climbs an 11 mm rope. PIC16F88, DRV8871 motor driver, ultrasonic sensing. LCD corruption debugging used bisection tests. A stack-overflow theory was ruled out because the failure was deterministic.</p>
+          <p class="field">
+            <span class="k">Link</span>
+            <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3 class="entry-title">Ignita Forge</h3>
+          <p class="prose">Stainless steel portable grills, from CAD to manufactured product, with full P&amp;L ownership. EUIPO design filings.</p>
+          <p class="field">
+            <span class="k">Status</span>
+            <span class="prose">Finished chapter. Not an active company.</span>
+          </p>
+          <p class="field">
+            <span class="k">Link</span>
+            <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
+          </p>
+        </article>
       </section>
 
-      <section class="record" aria-labelledby="record-label">
-        <h2 id="record-label" class="label">Further record</h2>
-        <p class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></p>
+      <section class="record" aria-labelledby="experience-label">
+        <h2 id="experience-label" class="label">Experience</h2>
+        <p class="memorable">Shark Tank Romania appearance</p>
+        <p class="prose">HandiDoor at Geekdom</p>
+      </section>
+
+      <section class="record" aria-labelledby="education-label">
+        <h2 id="education-label" class="label">Education</h2>
+        <p class="prose">B.S. Engineering Science, Entrepreneurship minor, Trinity University, May 2027. GPA 3.6. Junior Academic Achievement Award.</p>
+      </section>
+
+      <section class="record" aria-labelledby="skills-label">
+        <h2 id="skills-label" class="label">Skills</h2>
+        <ul class="skill-list">
+          <li><span class="skill-name">Embedded</span> C, PIC, nRF / Zephyr, FreeRTOS</li>
+          <li><span class="skill-name">Edge AI</span> TensorRT, llama.cpp, Jetson</li>
+          <li><span class="skill-name">Hardware</span> Altium, Fusion 360, SOLIDWORKS, 3D printing</li>
+          <li><span class="skill-name">Analysis</span> EES, R, MATLAB, PLC</li>
+        </ul>
+      </section>
+
+      <section class="record" aria-labelledby="languages-label">
+        <h2 id="languages-label" class="label">Languages</h2>
+        <p class="prose">English, Romanian.</p>
       </section>
 
       <section class="record" aria-labelledby="reach-label">
         <h2 id="reach-label" class="label">Reach</h2>
-        <p class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></p>
+        <ul class="reach-list">
+          <li><a href="https://www.linkedin.com/in/tudor-constantinescu-094700198/">LinkedIn</a></li>
+          <li><a href="https://x.com/tudreco">X</a></li>
+          <li><a href="https://github.com/Tudre/tudre">GitHub</a></li>
+        </ul>
       </section>
     </main>
   </div>
