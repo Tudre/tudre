@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tudre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4efe4;
+      --ink: #1e1a16;
+      --gloss: #3f3a34;
+      --sky: #6e94ab;
+      --red: #c4452d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      color-scheme: light;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: minmax(7.5rem, 10vw) minmax(0, 38rem);
+      column-gap: clamp(1rem, 2vw, 1.75rem);
+      justify-content: start;
+      align-items: start;
+      padding: 4.25rem 8vw 6.5rem 0;
+    }
+
+    .name {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+      align-items: flex-end;
+      gap: 0.75rem;
+      margin: 0;
+      min-height: 5rem;
+      font-family: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 5rem;
+      font-weight: 400;
+      font-optical-sizing: auto;
+      font-variation-settings: "opsz" 72, "wght" 400;
+      line-height: 0.88;
+      letter-spacing: -0.025em;
+    }
+
+    .name-rule {
+      width: 2.15em;
+      height: 1px;
+      margin-bottom: 0.085em;
+      background: var(--gloss);
+      flex: none;
+    }
+
+    .gloss {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: end;
+      margin: 0;
+      padding: 0 0.4rem 0.45rem clamp(0.7rem, 1.4vw, 1.1rem);
+      color: var(--gloss);
+    }
+
+    .sentence {
+      grid-column: 2;
+      grid-row: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      max-width: 36ch;
+      margin: 0.8rem 0 0;
+      min-height: 1.35em;
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.25rem;
+      line-height: 1.35;
+      font-optical-sizing: auto;
+    }
+
+    main {
+      grid-column: 2;
+      grid-row: 3;
+    }
+
+    .label {
+      margin: 0 0 1.35rem;
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      font-style: normal;
+      letter-spacing: 0.18em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .now {
+      margin-top: 3.2rem;
+    }
+
+    .work + .work {
+      margin-top: 6.25rem;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .mark {
+      width: 0.95rem;
+      height: 2px;
+      background: var(--red);
+      flex: none;
+    }
+
+    .title-stage {
+      position: relative;
+      display: inline-block;
+      font-size: 3.25rem;
+    }
+
+    .project-title {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-family: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 1em;
+      font-weight: 400;
+      font-optical-sizing: auto;
+      font-variation-settings: "opsz" 48, "wght" 400;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.08em;
+      text-decoration-color: currentColor;
+      text-decoration-skip-ink: none;
+      transition: text-underline-offset 200ms ease-out;
+    }
+
+    .project-title:hover {
+      text-underline-offset: 0.24em;
+    }
+
+    .sky {
+      position: absolute;
+      z-index: 0;
+      top: 0.46em;
+      left: 2.55em;
+      width: 16.25rem;
+      height: 7.65rem;
+      background: var(--sky);
+      pointer-events: none;
+    }
+
+    .fields {
+      position: relative;
+      z-index: 1;
+      margin-top: 0.9rem;
+      margin-left: 1.65rem;
+      max-width: 6.85rem;
+    }
+
+    .field {
+      margin: 0 0 1rem;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .k {
+      display: block;
+      margin: 0 0 0.28rem;
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .blank {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0;
+    }
+
+    .hair {
+      display: block;
+      width: 1.65rem;
+      height: 1px;
+      background: var(--gloss);
+      flex: none;
+    }
+
+    .gloss .hair {
+      width: 1.2rem;
+    }
+
+    .sentence .hair {
+      flex: 1 1 auto;
+      width: auto;
+    }
+
+    .yet {
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 0.75rem;
+      font-optical-sizing: auto;
+      font-variation-settings: normal;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      color: var(--gloss);
+    }
+
+    .gloss .yet {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+    }
+
+    .name .yet {
+      margin-bottom: 0.12em;
+    }
+
+    .record {
+      margin-top: 4.35rem;
+    }
+
+    .record + .record {
+      margin-top: 2.3rem;
+    }
+
+    .status .blank {
+      animation: settle 400ms ease-out 1 both;
+    }
+
+    @keyframes settle {
+      from {
+        transform: translateY(6px);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.55rem 1.15rem 3.4rem;
+      }
+
+      .name {
+        font-size: 3.15rem;
+        min-height: 3.15rem;
+      }
+
+      .gloss {
+        align-self: flex-start;
+        padding: 0.7rem 0 0.15rem;
+      }
+
+      .sentence {
+        width: min(36ch, 100%);
+        max-width: 36ch;
+      }
+
+      .title-stage {
+        font-size: 2.55rem;
+      }
+
+      .sky {
+        top: 0.5em;
+        left: 38%;
+        width: min(10.5rem, 62vw);
+        height: 4.35rem;
+      }
+
+      .fields {
+        max-width: 16rem;
+      }
+
+      .work:has(.sky) .fields {
+        margin-top: 4.15rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status .blank {
+        animation: none;
+        transform: none;
+      }
+
+      .project-title {
+        transition: none;
+      }
+
+      .project-title:hover {
+        text-underline-offset: 0.08em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1 class="name">
+      <span class="name-rule" aria-hidden="true"></span>
+      <span class="yet">not yet</span>
+    </h1>
+
+    <p class="gloss">
+      <span class="hair" aria-hidden="true"></span>
+      <span class="yet">not yet</span>
+    </p>
+
+    <p class="sentence">
+      <span class="hair" aria-hidden="true"></span>
+      <span class="yet">not yet</span>
+    </p>
+
+    <main>
+      <section class="now" aria-labelledby="now-label">
+        <h2 id="now-label" class="label">Now</h2>
+
+        <article class="work">
+          <div class="title-row">
+            <span class="mark" aria-hidden="true"></span>
+            <div class="title-stage">
+              <span class="sky" aria-hidden="true"></span>
+              <h3 class="project-title">Animula</h3>
+            </div>
+          </div>
+          <div class="fields">
+            <p class="field">
+              <span class="k">Description</span>
+              <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
+            </p>
+            <p class="field status">
+              <span class="k">Status</span>
+              <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
+            </p>
+            <p class="field">
+              <span class="k">Link</span>
+              <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
+            </p>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="title-row">
+            <span class="mark" aria-hidden="true"></span>
+            <div class="title-stage">
+              <h3 class="project-title">aha</h3>
+            </div>
+          </div>
+          <div class="fields">
+            <p class="field">
+              <span class="k">Description</span>
+              <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
+            </p>
+            <p class="field status">
+              <span class="k">Status</span>
+              <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
+            </p>
+            <p class="field">
+              <span class="k">Link</span>
+              <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section class="record" aria-labelledby="education-label">
+        <h2 id="education-label" class="label">Education</h2>
+        <p class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></p>
+      </section>
+
+      <section class="record" aria-labelledby="record-label">
+        <h2 id="record-label" class="label">Further record</h2>
+        <p class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></p>
+      </section>
+
+      <section class="record" aria-labelledby="reach-label">
+        <h2 id="reach-label" class="label">Reach</h2>
+        <p class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
