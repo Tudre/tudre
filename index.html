@@ -472,12 +472,12 @@
           <div class="fields">
             <div class="field">
               <p class="k">Description</p>
-              <p class="prose">On-device AI voice assistant. Runs fully offline on an NVIDIA Jetson Orin Nano (8 GB), with a carrier board designed in Altium. Pipeline: Silero VAD, then WhisperTRT, then Qwen3.5-4B (llama.cpp, CUDA), then Piper TTS. Privacy is built into the architecture. There is no network path for audio to leave the device.</p>
+              <p class="prose">On-device AI voice assistant. Runs fully offline on an NVIDIA Jetson Orin Nano (8 GB), with a carrier board designed in Altium. Four-stage pipeline: Silero VAD, then WhisperTRT, then Qwen3.5-4B (llama.cpp, CUDA), then Piper TTS. Privacy is built into the architecture. There is no network path for audio to leave the device.</p>
             </div>
             <div class="field status">
               <p class="k">Status</p>
               <div class="settle">
-                <p class="prose">Active development. Targeting a16z speedrun SR009.</p>
+                <p class="prose">Active development. Targeting a16z speedrun SR009. Jan 2026–May 2026, Trinity University.</p>
                 <dl class="measure">
                   <dt>Speech recognition</dt>
                   <dd>160 ms on 2 s of audio</dd>
@@ -488,7 +488,7 @@
                   <dt>Time to first audio</dt>
                   <dd>2,051 ms, against a 700 ms target. The target was missed.</dd>
                 </dl>
-                <p class="prose">A measured bottleneck, and a planned speculative-decoding experiment with a go/no-go threshold set in advance.</p>
+                <p class="prose">Latency instrumentation isolated LLM token generation, not ASR or prefill, as the bottleneck against the 700 ms target. TensorRT compilation cut ASR latency by 3.9×. A speculative-decoding experiment is planned, with a go/no-go threshold set in advance.</p>
                 <p class="prose">Benchmark: at least 20 turns, temperature 0, first turn dropped from the averages. Engineering-notebook discipline.</p>
               </div>
             </div>
@@ -527,12 +527,8 @@
         <h2 id="projects-label" class="label">Projects</h2>
 
         <article class="entry">
-          <h3 class="entry-title">HandiDoor</h3>
-          <p class="prose">Hands-free automatic door opener, from an internship. Taken from prototype to MVP. ESP32, H-bridge motor control with encoder feedback, stall detection, and a teach mode that remembers the door’s travel. Bluetooth wakes the system. Ultra-wideband measures distance. The door opens when close.</p>
-          <p class="field">
-            <span class="k">Link</span>
-            <a href="https://handidoor.com/">handidoor.com</a>
-          </p>
+          <h3 class="entry-title">Smart Energy Monitor</h3>
+          <p class="prose">University of Auckland, study abroad, Jul 2025–Dec 2025. ATmega328P and a 7-segment display for real-time AC usage. Analog sensing in LTspice. Embedded C for sensing, energy calculation, and the display. Checked in Proteus and on hardware. Team project.</p>
         </article>
 
         <article class="entry">
@@ -557,29 +553,41 @@
           </p>
         </article>
 
-        <article class="entry">
-          <h3 class="entry-title">Ignita Forge</h3>
-          <p class="prose">Stainless steel portable grills, from CAD to manufactured product, with full P&amp;L ownership. EUIPO design filings.</p>
-          <p class="field">
-            <span class="k">Status</span>
-            <span class="prose">Finished chapter. Not an active company.</span>
-          </p>
-          <p class="field">
-            <span class="k">Link</span>
-            <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
-          </p>
-        </article>
       </section>
 
       <section class="record" aria-labelledby="experience-label">
         <h2 id="experience-label" class="label">Experience</h2>
-        <p class="memorable">Shark Tank Romania appearance</p>
-        <p class="prose">HandiDoor at Geekdom</p>
+        <p class="memorable">Shark Tank Romania. 5 offers, company valuation US$2MM.</p>
+
+        <article class="entry">
+          <h3 class="entry-title">Creative Motion</h3>
+          <p class="prose">Product Design Engineer, Bucharest, Nov 2019–Jul 2023. Prototype designs in SOLIDWORKS, 3D printed, four projects including Blinkr and Ntropy.</p>
+        </article>
+
+        <article class="entry">
+          <h3 class="entry-title">HandiDoor</h3>
+          <p class="prose">Lead Engineering Intern, San Antonio, Jun 2026–Aug 2026. Led hardware, electronics, and software for a patent-pending low-cost assistive door-automation device for remote operation of residential doors for elderly and mobility-impaired users. Embedded motor control (ESP32, H-bridge, quadrature encoder) with closed-loop velocity control and stall detection, aimed at a maximum 5 second door operation. BLE/UWB proximity sensing for hands-free actuation. Power system for a battery-powered wearable remote.</p>
+          <p class="field">
+            <span class="k">Link</span>
+            <a href="https://handidoor.com/">handidoor.com</a>
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3 class="entry-title">Ignita Forge</h3>
+          <p class="prose">Finished chapter, not an active company. Stopped in August 2026. Bucharest, June 2024–August 2026. Modular self-locking portable grill, from CAD in CATIA through a laser-cut SS304 prototype. Design patented, with EUIPO design filings. Full P&amp;L covered web, sales, marketing, and supply chain.</p>
+        </article>
+
+        <article class="entry">
+          <h3 class="entry-title">Trinity University</h3>
+          <p class="prose">Data Analytics and Technology Assistant, Jan 2025–Apr 2025. AppSheet dashboards for Service Desk KPIs. Calculus teaching assistant, Jan 2025–May 2025.</p>
+        </article>
       </section>
 
       <section class="record" aria-labelledby="education-label">
         <h2 id="education-label" class="label">Education</h2>
-        <p class="prose">B.S. Engineering Science, Entrepreneurship minor, Trinity University, May 2027. GPA 3.6. Junior Academic Achievement Award.</p>
+        <p class="prose">Trinity University, San Antonio, TX. Class of 2027. B.S. Engineering Science and minor in Entrepreneurship. GPA 3.6.</p>
+        <p class="prose">Relevant coursework: Engineering Design I–VII, Analogue and Embedded Software Design, Mechatronics, Heat Transfer, Fluid Mechanics, Control Systems, Thermodynamics, Electronics and Circuits.</p>
       </section>
 
       <section class="record" aria-labelledby="skills-label">
@@ -589,7 +597,23 @@
           <li><span class="skill-name">Edge AI</span> TensorRT, llama.cpp, Jetson</li>
           <li><span class="skill-name">Hardware</span> Altium, Fusion 360, SOLIDWORKS, 3D printing</li>
           <li><span class="skill-name">Analysis</span> EES, R, MATLAB, PLC</li>
+          <li><span class="skill-name">Languages</span> Python, C, C++, MATLAB, HTML, CSS</li>
+          <li><span class="skill-name">Tools</span> Certified SOLIDWORKS Professional, CATIA, Siemens NX, LTspice, Altium, Proteus, Microsoft Office</li>
         </ul>
+      </section>
+
+      <section class="record" aria-labelledby="leadership-label">
+        <h2 id="leadership-label" class="label">Leadership</h2>
+        <p class="prose">Phi Sigma Chi, President and Risk Management Chair, San Antonio, Feb 2024–present.</p>
+        <p class="prose">TU Operation Smile, Secretary, San Antonio, Sep 2024–present.</p>
+      </section>
+
+      <section class="record" aria-labelledby="awards-label">
+        <h2 id="awards-label" class="label">Awards</h2>
+        <p class="prose">Dean’s List, Trinity University: Fall 2023, Spring 2024, Spring 2025.</p>
+        <p class="prose">Junior Academic Achievement Award, May 2026.</p>
+        <p class="prose">Global Legal Hackathon, 2nd place, Romania, Mar 2020. First centralized EU platform for real estate.</p>
+        <p class="prose">FIRST Tech Challenge, USA Worlds Detroit, Motivate Award finalist, 2nd place by OPR, Apr 2019.</p>
       </section>
 
       <section class="record" aria-labelledby="languages-label">
@@ -600,10 +624,12 @@
       <section class="record" aria-labelledby="reach-label">
         <h2 id="reach-label" class="label">Reach</h2>
         <ul class="reach-list">
+          <li><a href="mailto:tconstan@trinity.edu">tconstan@trinity.edu</a></li>
           <li><a href="https://www.linkedin.com/in/tudor-constantinescu-094700198/">LinkedIn</a></li>
           <li><a href="https://x.com/tudreco">X</a></li>
           <li><a href="https://github.com/Tudre/tudre">GitHub</a></li>
         </ul>
+        <p class="prose">San Antonio, TX</p>
       </section>
     </main>
   </div>
