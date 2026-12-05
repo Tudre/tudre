@@ -29,7 +29,7 @@ const gateScript = await buildGateScript()
   </head>
   <body>
     <div class="sky" aria-hidden="true">
-      <img class="sky-field" src="/sky/sky.jpg" alt="" width="2752" height="1536" />
+      <img class="sky-field" src="/sky/sky.jpg" alt="" width="5504" height="3072" />
       <div class="clouds">
         <img class="cloud cloud-wide" src="/sky/cloud-wide.png" alt="" width="1376" height="768" />
         <img class="cloud cloud-tall" src="/sky/cloud-tall.png" alt="" width="1024" height="1024" />
@@ -110,6 +110,16 @@ const gateScript = await buildGateScript()
         </section>
       </main>
     </div>
+    <script is:inline>
+      const panel = document.querySelector('.page')
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+      panel?.addEventListener('pointermove', (event) => {
+        if (reduce.matches) return
+        const box = panel.getBoundingClientRect()
+        panel.style.setProperty('--px', ((event.clientX - box.left) / box.width) * 100 + '%')
+        panel.style.setProperty('--py', ((event.clientY - box.top) / box.height) * 100 + '%')
+      })
+    </script>
     <div id="enhance-root"></div>
     <script>
       import { boot } from '../enhance/load';
