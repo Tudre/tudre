@@ -64,6 +64,24 @@ body {
   top: 68%;
 }
 
+.cloud-wisp {
+  width: min(28rem, 32vw);
+  right: 4%;
+  top: 18%;
+}
+
+.cloud-puff {
+  width: min(12rem, 14vw);
+  left: 10%;
+  top: 48%;
+}
+
+.cloud-cluster {
+  width: min(22rem, 24vw);
+  right: 1%;
+  top: 82%;
+}
+
 @keyframes sky-drift {
   from {
     transform: translateY(0);
@@ -275,6 +293,24 @@ body {
     width: 64vw;
     left: 40%;
     top: -2%;
+  }
+
+  .cloud-wisp {
+    width: 72vw;
+    right: -28%;
+    top: 34%;
+  }
+
+  .cloud-puff {
+    width: 40vw;
+    left: -12%;
+    top: 46%;
+  }
+
+  .cloud-cluster {
+    width: 56vw;
+    right: -16%;
+    top: 74%;
   }
 
   .page h1 {
