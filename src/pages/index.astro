@@ -15,7 +15,7 @@ const gateScript = await buildGateScript()
     <meta name="description" content={site.tagline} />
     <link rel="icon" href="data:," />
     <style is:inline>
-      html { background: #f3efe6; color: #1c1915; }
+      html { background: #6eb3ec; color: #1c1915; }
       .page { display: none; }
       html[data-view="static"] .page { display: block; }
       html[data-view="static"] #enhance-root { display: none; }
@@ -28,6 +28,14 @@ const gateScript = await buildGateScript()
     <script is:inline set:html={gateScript} />
   </head>
   <body>
+    <div class="sky" aria-hidden="true">
+      <img class="sky-field" src="/sky/sky.jpg" alt="" width="2752" height="1536" />
+      <div class="clouds">
+        <img class="cloud cloud-wide" src="/sky/cloud-wide.png" alt="" width="1376" height="768" />
+        <img class="cloud cloud-tall" src="/sky/cloud-tall.png" alt="" width="1024" height="1024" />
+        <img class="cloud cloud-small" src="/sky/cloud-small.png" alt="" width="1184" height="896" />
+      </div>
+    </div>
     <div class="page">
       <a class="skip" href="#about">Skip to content</a>
       <header>

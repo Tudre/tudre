@@ -1,20 +1,97 @@
 html {
-  background: #f3efe6;
+  background: #6eb3ec;
   color: #1c1915;
 }
 
 body {
+  position: relative;
+  box-sizing: border-box;
   margin: 0;
-  background: #f3efe6;
+  min-height: 100vh;
+  background: #6eb3ec;
   color: #1c1915;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.clouds {
+  position: absolute;
+  inset: 0;
+  animation-name: sky-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  /* One speed for every cloud. The travel is the page height, so the
+     crossing time stays near this duration. Wider viewports add a little
+     time, which slows the drift. */
+  animation-duration: calc(88s + 28s * (100vw / 1280px));
+}
+
+.cloud {
+  position: absolute;
+  height: auto;
+}
+
+.cloud-wide {
+  width: min(36rem, 38vw);
+  left: -1%;
+  top: 6%;
+}
+
+.cloud-tall {
+  width: min(24rem, 26vw);
+  right: -2%;
+  top: 40%;
+}
+
+.cloud-small {
+  width: min(18rem, 20vw);
+  left: 3%;
+  top: 68%;
+}
+
+@keyframes sky-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clouds {
+    animation: none;
+  }
+}
+
+#enhance-root {
+  position: relative;
+  z-index: 1;
 }
 
 .page {
   position: relative;
-  box-sizing: content-box;
-  width: min(68ch, calc(100% - 2.5rem));
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(calc(68ch + 2.5rem), calc(100% - 2.5rem));
   margin-inline: auto;
-  padding-block: 2.75rem 4.75rem;
+  padding: 2.75rem 1.25rem 4.75rem;
+  background: #f3efe6;
   color: #1c1915;
   font-family: "Iowan Old Style", Palatino, Georgia, serif;
   font-size: 1.125rem;
@@ -173,9 +250,31 @@ body {
 }
 
 @media (max-width: 36rem) {
+  body {
+    padding-top: 6.5rem;
+  }
+
   .page {
     padding-top: 2rem;
     font-size: 1.05rem;
+  }
+
+  .cloud-wide {
+    width: 58vw;
+    left: -22%;
+    top: 18%;
+  }
+
+  .cloud-tall {
+    width: 52vw;
+    right: -24%;
+    top: 52%;
+  }
+
+  .cloud-small {
+    width: 64vw;
+    left: 40%;
+    top: -2%;
   }
 
   .page h1 {
