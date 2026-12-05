@@ -41,6 +41,18 @@ body {
   animation-duration: calc(88s + 28s * (100vw / 1280px));
 }
 
+.cloud-set {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+}
+
+.cloud-set-next {
+  top: -100%;
+}
+
 .cloud {
   position: absolute;
   height: auto;
@@ -118,8 +130,6 @@ body {
   width: min(calc(68ch + 2.5rem), calc(100% - 2.5rem));
   margin-inline: auto;
   padding: 2.75rem 1.25rem 4.75rem;
-  --px: 64%;
-  --py: 7%;
   background-color: rgba(255, 255, 255, 0.18);
   background-image:
     linear-gradient(
@@ -150,19 +160,28 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+@property --rim-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 .page::after {
   content: "";
   position: absolute;
   inset: -1px;
   z-index: 2;
-  padding: 3px;
+  padding: 2px;
   pointer-events: none;
-  background: radial-gradient(
-    11rem 11rem at var(--px) var(--py),
-    #fff 0%,
-    rgba(255, 255, 255, 0.92) 28%,
-    rgba(186, 236, 255, 0.28) 52%,
-    rgba(255, 255, 255, 0) 72%
+  background: conic-gradient(
+    from var(--rim-angle),
+    rgba(255, 255, 255, 0.2) 0deg,
+    #fff 24deg,
+    rgba(190, 236, 255, 0.72) 48deg,
+    rgba(255, 255, 255, 0.16) 92deg,
+    rgba(255, 255, 255, 0.08) 180deg,
+    rgba(255, 176, 214, 0.45) 248deg,
+    rgba(255, 255, 255, 0.2) 360deg
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -172,6 +191,19 @@ body {
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   mask-composite: exclude;
+  animation: rim-travel 14s linear infinite;
+}
+
+@keyframes rim-travel {
+  to {
+    --rim-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page::after {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
