@@ -332,6 +332,46 @@ body {
   line-height: 1.25;
 }
 
+.fold {
+  margin: 0;
+}
+
+.fold > summary {
+  display: block;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold > summary::before {
+  content: "+";
+  float: right;
+  margin-left: 0.75rem;
+  color: #5e584e;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.fold[open] > summary::before {
+  content: "\2013";
+}
+
+.fold > summary > h2 {
+  margin-bottom: 0;
+}
+
+.fold > summary > .entry-line {
+  margin-bottom: 0;
+}
+
+.fold[open] > summary {
+  margin-bottom: 0.75rem;
+}
+
 .page h3 {
   margin: 1.7rem 0 0.75rem;
   font-size: 1.08rem;
