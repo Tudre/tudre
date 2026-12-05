@@ -85,6 +85,7 @@ export const site: Site = {
     },
     { label: 'X', href: 'https://x.com/tudreco' },
     { label: 'GitHub', href: 'https://github.com/Tudre/tudre' },
+    { label: 'Pilot', href: 'https://pilotlink.com/tudorc' },
     { label: 'tconstan@trinity.edu', href: 'mailto:tconstan@trinity.edu' },
   ],
 }
