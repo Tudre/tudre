@@ -1,0 +1,108 @@
+---
+import '../styles/static.css'
+import { site } from '../content/site'
+import { buildGateScript } from '../gate/bundle'
+
+const gateScript = await buildGateScript()
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.name}</title>
+    <meta name="description" content={site.tagline} />
+    <link rel="icon" href="data:," />
+    <style is:inline>
+      html { background: #f3efe6; color: #1c1915; }
+      .page { display: none; }
+      html[data-view="static"] .page { display: block; }
+      html[data-view="static"] #enhance-root { display: none; }
+    </style>
+    <noscript>
+      <style>
+        .page { display: block !important; }
+      </style>
+    </noscript>
+    <script is:inline set:html={gateScript} />
+  </head>
+  <body>
+    <div class="page">
+      <a class="skip" href="#about">Skip to content</a>
+      <header>
+        <h1><a class="name" href="#about">{site.name}</a></h1>
+        <nav aria-label="Site">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="try" href="/?enhanced=1">Enhanced version</a>
+      </header>
+      <main>
+        <section id="about">
+          <h2>About</h2>
+          {site.about.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+        <section id="work">
+          <h2>Work</h2>
+          <h3>Companies</h3>
+          <ul>
+            {
+              site.companies.map((item) => (
+                <li>
+                  <p class="entry-line">
+                    <span class="entry-name">{item.name}</span>
+                    <span class="entry-years">{item.years}</span>
+                  </p>
+                  <p>{item.summary}</p>
+                  {item.url && (
+                    <p class="entry-url">
+                      <a href={item.url}>{item.url}</a>
+                    </p>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+          <h3>Projects</h3>
+          <ul>
+            {
+              site.projects.map((item) => (
+                <li>
+                  <p class="entry-line">
+                    <span class="entry-name">{item.name}</span>
+                    <span class="entry-years">{item.years}</span>
+                  </p>
+                  <p>{item.summary}</p>
+                  {item.url && (
+                    <p class="entry-url">
+                      <a href={item.url}>{item.url}</a>
+                    </p>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section id="contact">
+          <h2>Contact</h2>
+          <ul>
+            {
+              site.contact.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </main>
+    </div>
+    <div id="enhance-root"></div>
+    <script>
+      import { boot } from '../enhance/load';
+      boot();
+    </script>
+  </body>
+</html>
