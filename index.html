@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tudor Constantinescu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4efe4;
+      --ink: #1e1a16;
+      --gloss: #3f3a34;
+      --sky: #6e94ab;
+      --red: #c4452d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      color-scheme: light;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: minmax(7.5rem, 10vw) minmax(0, 38rem);
+      column-gap: clamp(1rem, 2vw, 1.75rem);
+      justify-content: start;
+      align-items: start;
+      padding: 4.25rem 8vw 6.5rem 0;
+    }
+
+    .name {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+      max-width: 100%;
+      font-family: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: clamp(2.45rem, 7.2vw, 5rem);
+      font-weight: 400;
+      font-optical-sizing: auto;
+      font-variation-settings: "opsz" 72, "wght" 400;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+      overflow-wrap: normal;
+    }
+
+    .gloss {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: end;
+      margin: 0;
+      padding: 0 0.4rem 0.45rem clamp(0.7rem, 1.4vw, 1.1rem);
+      color: var(--gloss);
+    }
+
+    .sentence {
+      grid-column: 2;
+      grid-row: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      max-width: 36ch;
+      margin: 0.8rem 0 0;
+      min-height: 1.35em;
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.25rem;
+      line-height: 1.35;
+      font-optical-sizing: auto;
+    }
+
+    main {
+      grid-column: 2;
+      grid-row: 3;
+    }
+
+    .label {
+      margin: 0 0 1.35rem;
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      font-style: normal;
+      letter-spacing: 0.18em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .now {
+      margin-top: 3.2rem;
+    }
+
+    .work + .work {
+      margin-top: 6.25rem;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .mark {
+      width: 0.95rem;
+      height: 2px;
+      background: var(--red);
+      flex: none;
+    }
+
+    .title-stage {
+      position: relative;
+      display: inline-block;
+      font-size: 3.25rem;
+    }
+
+    .project-title {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-family: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 1em;
+      font-weight: 400;
+      font-optical-sizing: auto;
+      font-variation-settings: "opsz" 48, "wght" 400;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.08em;
+      text-decoration-color: currentColor;
+      text-decoration-skip-ink: none;
+      transition: text-underline-offset 200ms ease-out;
+    }
+
+    .project-title:hover {
+      text-underline-offset: 0.24em;
+    }
+
+    .sky {
+      position: absolute;
+      z-index: 0;
+      top: 0.4em;
+      left: 1.05em;
+      width: 15.5rem;
+      height: 2.05rem;
+      background: var(--sky);
+      pointer-events: none;
+    }
+
+    .fields {
+      position: relative;
+      z-index: 1;
+      margin-top: 1.15rem;
+      margin-left: 1.65rem;
+      max-width: calc(100% - 1.65rem);
+    }
+
+    .field {
+      margin: 0 0 1rem;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .k {
+      display: block;
+      margin: 0 0 0.28rem;
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .blank {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0;
+    }
+
+    .hair {
+      display: block;
+      width: 1.65rem;
+      height: 1px;
+      background: var(--gloss);
+      flex: none;
+    }
+
+    .gloss .hair {
+      width: 1.2rem;
+    }
+
+    .sentence .hair {
+      flex: 1 1 auto;
+      width: auto;
+    }
+
+    .yet {
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 0.75rem;
+      font-optical-sizing: auto;
+      font-variation-settings: normal;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      color: var(--gloss);
+    }
+
+    .gloss .yet {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+    }
+
+    .prose {
+      margin: 0;
+      max-width: 38rem;
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .prose + .prose {
+      margin-top: 0.7rem;
+    }
+
+    .measure {
+      display: grid;
+      grid-template-columns: 10.5rem minmax(0, 1fr);
+      column-gap: 1rem;
+      row-gap: 0.35rem;
+      margin: 0.75rem 0 0;
+      padding: 0;
+    }
+
+    .measure dt,
+    .measure dd {
+      margin: 0;
+    }
+
+    .measure dt {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      line-height: 1.35;
+      padding-top: 0.18rem;
+    }
+
+    .measure dd {
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    a:any-link {
+      color: var(--ink);
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.12em;
+      text-decoration-color: currentColor;
+      overflow-wrap: anywhere;
+      transition: text-underline-offset 200ms ease-out;
+    }
+
+    a:any-link:hover {
+      text-underline-offset: 0.24em;
+    }
+
+    a:focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .entry {
+      margin: 0 0 2.4rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-title {
+      margin: 0 0 0.55rem;
+      font-family: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      font-optical-sizing: auto;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .memorable {
+      margin: 0 0 0.85rem;
+      font-family: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      font-optical-sizing: auto;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .skill-list,
+    .reach-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skill-list li,
+    .reach-list li {
+      margin: 0 0 0.45rem;
+    }
+
+    .skill-list li:last-child,
+    .reach-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-name {
+      display: inline-block;
+      min-width: 6.5rem;
+      margin-right: 0.75rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+    }
+
+    .record {
+      margin-top: 4.35rem;
+    }
+
+    .record + .record {
+      margin-top: 2.3rem;
+    }
+
+    .settle {
+      animation: settle 400ms ease-out 1 both;
+    }
+
+    @keyframes settle {
+      from {
+        transform: translateY(6px);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.55rem 1.15rem 3.4rem;
+      }
+
+      .name {
+        font-size: clamp(2.35rem, 11vw, 3.25rem);
+      }
+
+      .gloss {
+        align-self: flex-start;
+        padding: 0.7rem 0 0.15rem;
+      }
+
+      .sentence {
+        width: min(36ch, 100%);
+        max-width: 36ch;
+      }
+
+      .title-stage {
+        font-size: 2.55rem;
+      }
+
+      .sky {
+        top: 0.4em;
+        left: 0.95em;
+        width: min(11rem, 58vw);
+        height: 1.55rem;
+      }
+
+      .measure {
+        grid-template-columns: 1fr;
+        row-gap: 0.15rem;
+      }
+
+      .measure dt {
+        padding-top: 0.55rem;
+      }
+
+      .measure dt:first-child {
+        padding-top: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .settle {
+        animation: none;
+        transform: none;
+      }
+
+      .project-title {
+        transition: none;
+      }
+
+      .project-title:hover {
+        text-underline-offset: 0.08em;
+      }
+
+      a:any-link:hover {
+        text-underline-offset: 0.12em;
+      }
+
+      a:any-link {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1 class="name">Tudor Constantinescu</h1>
+
+    <p class="gloss">
+      <span class="hair" aria-hidden="true"></span>
+      <span class="yet">not yet</span>
+    </p>
+
+    <p class="sentence">
+      <span class="hair" aria-hidden="true"></span>
+      <span class="yet">not yet</span>
+    </p>
+
+    <main>
+      <section class="now" aria-labelledby="now-label">
+        <h2 id="now-label" class="label">Now</h2>
+
+        <article class="work">
+          <div class="title-row">
+            <span class="mark" aria-hidden="true"></span>
+            <div class="title-stage">
+              <span class="sky" aria-hidden="true"></span>
+              <h3 class="project-title">Animula</h3>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <p class="k">Description</p>
+              <p class="prose">On-device AI voice assistant. Runs fully offline on an NVIDIA Jetson Orin Nano (8 GB), with a carrier board designed in Altium. Four-stage pipeline: Silero VAD, then WhisperTRT, then Qwen3.5-4B (llama.cpp, CUDA), then Piper TTS. Privacy is built into the architecture. There is no network path for audio to leave the device.</p>
+            </div>
+            <div class="field status">
+              <p class="k">Status</p>
+              <div class="settle">
+                <p class="prose">Active development. Targeting a16z speedrun SR009. Jan 2026–May 2026, Trinity University.</p>
+                <dl class="measure">
+                  <dt>Speech recognition</dt>
+                  <dd>160 ms on 2 s of audio</dd>
+                  <dt>Text-to-speech</dt>
+                  <dd>342 ms (P99)</dd>
+                  <dt>Language model</dt>
+                  <dd>13–16 tokens/s</dd>
+                  <dt>Time to first audio</dt>
+                  <dd>2,051 ms, against a 700 ms target. The target was missed.</dd>
+                </dl>
+                <p class="prose">Latency instrumentation isolated LLM token generation, not ASR or prefill, as the bottleneck against the 700 ms target. TensorRT compilation cut ASR latency by 3.9×. A speculative-decoding experiment is planned, with a go/no-go threshold set in advance.</p>
+                <p class="prose">Benchmark: at least 20 turns, temperature 0, first turn dropped from the averages. Engineering-notebook discipline.</p>
+              </div>
+            </div>
+            <p class="field">
+              <span class="k">Link</span>
+              <a href="https://github.com/Tudre/Animula">github.com/Tudre/Animula</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="title-row">
+            <span class="mark" aria-hidden="true"></span>
+            <div class="title-stage">
+              <h3 class="project-title">aha</h3>
+            </div>
+          </div>
+          <div class="fields">
+            <p class="field">
+              <span class="k">Description</span>
+              <span class="blank"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
+            </p>
+            <p class="field status">
+              <span class="k">Status</span>
+              <span class="blank settle"><span class="hair" aria-hidden="true"></span><span class="yet">not yet</span></span>
+            </p>
+            <p class="field">
+              <span class="k">Link</span>
+              <a href="https://github.com/Tudre/aha">github.com/Tudre/aha</a>
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section class="record" aria-labelledby="projects-label">
+        <h2 id="projects-label" class="label">Projects</h2>
+
+        <article class="entry">
+          <h3 class="entry-title">Smart Energy Monitor</h3>
+          <p class="prose">University of Auckland, study abroad, Jul 2025–Dec 2025. ATmega328P and a 7-segment display for real-time AC usage. Analog sensing in LTspice. Embedded C for sensing, energy calculation, and the display. Checked in Proteus and on hardware. Team project.</p>
+        </article>
+
+        <article class="entry">
+          <h3 class="entry-title">Able Physics</h3>
+          <p class="prose">Mobility-device sensor. Sensing for a smart cane that measures load and gait, detects when the cane is dropped, and sends a Bluetooth alert.</p>
+          <p class="field">
+            <span class="k">Status</span>
+            <span class="prose">In progress, 2026–27.</span>
+          </p>
+          <p class="field">
+            <span class="k">Link</span>
+            <a href="https://ablephysics.com/">ablephysics.com</a>
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3 class="entry-title">Rope Walker</h3>
+          <p class="prose">Rope-climbing robot, team project. Climbs an 11 mm rope. PIC16F88, DRV8871 motor driver, ultrasonic sensing. LCD corruption debugging used bisection tests. A stack-overflow theory was ruled out because the failure was deterministic.</p>
+          <p class="field">
+            <span class="k">Link</span>
+            <a href="https://digitalcommons.trinity.edu/engine_mechatronics/24/">digitalcommons.trinity.edu/engine_mechatronics/24/</a>
+          </p>
+        </article>
+
+      </section>
+
+      <section class="record" aria-labelledby="experience-label">
+        <h2 id="experience-label" class="label">Experience</h2>
+        <p class="memorable">Shark Tank Romania. 5 offers, company valuation US$2MM.</p>
+
+        <article class="entry">
+          <h3 class="entry-title">Creative Motion</h3>
+          <p class="prose">Product Design Engineer, Bucharest, Nov 2019–Jul 2023. Prototype designs in SOLIDWORKS, 3D printed, four projects including Blinkr and Ntropy.</p>
+        </article>
+
+        <article class="entry">
+          <h3 class="entry-title">HandiDoor</h3>
+          <p class="prose">Lead Engineering Intern, San Antonio, Jun 2026–Aug 2026. Led hardware, electronics, and software for a patent-pending low-cost assistive door-automation device for remote operation of residential doors for elderly and mobility-impaired users. Embedded motor control (ESP32, H-bridge, quadrature encoder) with closed-loop velocity control and stall detection, aimed at a maximum 5 second door operation. BLE/UWB proximity sensing for hands-free actuation. Power system for a battery-powered wearable remote.</p>
+          <p class="field">
+            <span class="k">Link</span>
+            <a href="https://handidoor.com/">handidoor.com</a>
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3 class="entry-title">Ignita Forge</h3>
+          <p class="prose">Finished chapter, not an active company. Stopped in August 2026. Bucharest, June 2024–August 2026. Modular self-locking portable grill, from CAD in CATIA through a laser-cut SS304 prototype. Design patented, with EUIPO design filings. Full P&amp;L covered web, sales, marketing, and supply chain.</p>
+        </article>
+
+        <article class="entry">
+          <h3 class="entry-title">Trinity University</h3>
+          <p class="prose">Data Analytics and Technology Assistant, Jan 2025–Apr 2025. AppSheet dashboards for Service Desk KPIs. Calculus teaching assistant, Jan 2025–May 2025.</p>
+        </article>
+      </section>
+
+      <section class="record" aria-labelledby="education-label">
+        <h2 id="education-label" class="label">Education</h2>
+        <p class="prose">Trinity University, San Antonio, TX. Class of 2027. B.S. Engineering Science and minor in Entrepreneurship. GPA 3.6.</p>
+        <p class="prose">Relevant coursework: Engineering Design I–VII, Analogue and Embedded Software Design, Mechatronics, Heat Transfer, Fluid Mechanics, Control Systems, Thermodynamics, Electronics and Circuits.</p>
+      </section>
+
+      <section class="record" aria-labelledby="skills-label">
+        <h2 id="skills-label" class="label">Skills</h2>
+        <ul class="skill-list">
+          <li><span class="skill-name">Embedded</span> C, PIC, nRF / Zephyr, FreeRTOS</li>
+          <li><span class="skill-name">Edge AI</span> TensorRT, llama.cpp, Jetson</li>
+          <li><span class="skill-name">Hardware</span> Altium, Fusion 360, SOLIDWORKS, 3D printing</li>
+          <li><span class="skill-name">Analysis</span> EES, R, MATLAB, PLC</li>
+          <li><span class="skill-name">Languages</span> Python, C, C++, MATLAB, HTML, CSS</li>
+          <li><span class="skill-name">Tools</span> Certified SOLIDWORKS Professional, CATIA, Siemens NX, LTspice, Altium, Proteus, Microsoft Office</li>
+        </ul>
+      </section>
+
+      <section class="record" aria-labelledby="leadership-label">
+        <h2 id="leadership-label" class="label">Leadership</h2>
+        <p class="prose">Phi Sigma Chi, President and Risk Management Chair, San Antonio, Feb 2024–present.</p>
+        <p class="prose">TU Operation Smile, Secretary, San Antonio, Sep 2024–present.</p>
+      </section>
+
+      <section class="record" aria-labelledby="awards-label">
+        <h2 id="awards-label" class="label">Awards</h2>
+        <p class="prose">Dean’s List, Trinity University: Fall 2023, Spring 2024, Spring 2025.</p>
+        <p class="prose">Junior Academic Achievement Award, May 2026.</p>
+        <p class="prose">Global Legal Hackathon, 2nd place, Romania, Mar 2020. First centralized EU platform for real estate.</p>
+        <p class="prose">FIRST Tech Challenge, USA Worlds Detroit, Motivate Award finalist, 2nd place by OPR, Apr 2019.</p>
+      </section>
+
+      <section class="record" aria-labelledby="languages-label">
+        <h2 id="languages-label" class="label">Languages</h2>
+        <p class="prose">English, Romanian.</p>
+      </section>
+
+      <section class="record" aria-labelledby="reach-label">
+        <h2 id="reach-label" class="label">Reach</h2>
+        <ul class="reach-list">
+          <li><a href="mailto:tconstan@trinity.edu">tconstan@trinity.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/tudor-constantinescu-094700198/">LinkedIn</a></li>
+          <li><a href="https://x.com/tudreco">X</a></li>
+          <li><a href="https://github.com/Tudre/tudre">GitHub</a></li>
+        </ul>
+        <p class="prose">San Antonio, TX</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
