@@ -32,20 +32,20 @@ const gateScript = await buildGateScript()
       <img class="sky-field" src="/sky/sky.jpg" alt="" width="3072" height="5472" />
       <div class="clouds">
         <div class="cloud-set">
-          <img class="cloud cloud-wide" src="/sky/cloud-wide.png" alt="" width="1376" height="768" />
-          <img class="cloud cloud-tall" src="/sky/cloud-tall.png" alt="" width="1024" height="1024" />
-          <img class="cloud cloud-small" src="/sky/cloud-small.png" alt="" width="1184" height="896" />
-          <img class="cloud cloud-wisp" src="/sky/cloud-wisp.png" alt="" width="1440" height="736" />
-          <img class="cloud cloud-puff" src="/sky/cloud-puff.png" alt="" width="1024" height="1024" />
-          <img class="cloud cloud-cluster" src="/sky/cloud-cluster.png" alt="" width="1248" height="832" />
+          <img class="cloud cloud-wide" src="/sky/cloud-wide.png" alt="" width="2736" height="1536" />
+          <img class="cloud cloud-tall" src="/sky/cloud-tall.png" alt="" width="1680" height="2512" />
+          <img class="cloud cloud-small" src="/sky/cloud-small.png" alt="" width="2048" height="2048" />
+          <img class="cloud cloud-wisp" src="/sky/cloud-wisp.png" alt="" width="3136" height="1344" />
+          <img class="cloud cloud-puff" src="/sky/cloud-puff.png" alt="" width="1824" height="2288" />
+          <img class="cloud cloud-cluster" src="/sky/cloud-cluster.png" alt="" width="2512" height="1680" />
         </div>
         <div class="cloud-set cloud-set-next">
-          <img class="cloud cloud-wide" src="/sky/cloud-wide.png" alt="" width="1376" height="768" />
-          <img class="cloud cloud-tall" src="/sky/cloud-tall.png" alt="" width="1024" height="1024" />
-          <img class="cloud cloud-small" src="/sky/cloud-small.png" alt="" width="1184" height="896" />
-          <img class="cloud cloud-wisp" src="/sky/cloud-wisp.png" alt="" width="1440" height="736" />
-          <img class="cloud cloud-puff" src="/sky/cloud-puff.png" alt="" width="1024" height="1024" />
-          <img class="cloud cloud-cluster" src="/sky/cloud-cluster.png" alt="" width="1248" height="832" />
+          <img class="cloud cloud-wide" src="/sky/cloud-wide.png" alt="" width="2736" height="1536" />
+          <img class="cloud cloud-tall" src="/sky/cloud-tall.png" alt="" width="1680" height="2512" />
+          <img class="cloud cloud-small" src="/sky/cloud-small.png" alt="" width="2048" height="2048" />
+          <img class="cloud cloud-wisp" src="/sky/cloud-wisp.png" alt="" width="3136" height="1344" />
+          <img class="cloud cloud-puff" src="/sky/cloud-puff.png" alt="" width="1824" height="2288" />
+          <img class="cloud cloud-cluster" src="/sky/cloud-cluster.png" alt="" width="2512" height="1680" />
         </div>
       </div>
     </div>
@@ -62,8 +62,10 @@ const gateScript = await buildGateScript()
       </header>
       <main>
         <section id="about">
-          <h2>About</h2>
-          {site.about.map((paragraph) => <p>{paragraph}</p>)}
+          <details class="fold">
+            <summary><h2>About</h2></summary>
+            {site.about.map((paragraph) => <p>{paragraph}</p>)}
+          </details>
         </section>
         <section id="work">
           <h2>Work</h2>
@@ -72,16 +74,20 @@ const gateScript = await buildGateScript()
             {
               site.companies.map((item) => (
                 <li>
-                  <p class="entry-line">
-                    <span class="entry-name">{item.name}</span>
-                    <span class="entry-years">{item.years}</span>
-                  </p>
-                  <p>{item.summary}</p>
-                  {item.url && (
-                    <p class="entry-url">
-                      <a href={item.url}>{item.url}</a>
-                    </p>
-                  )}
+                  <details class="fold">
+                    <summary>
+                      <span class="entry-line">
+                        <span class="entry-name">{item.name}</span>
+                        <span class="entry-years">{item.years}</span>
+                      </span>
+                    </summary>
+                    <p>{item.summary}</p>
+                    {item.url && (
+                      <p class="entry-url">
+                        <a href={item.url}>{item.url}</a>
+                      </p>
+                    )}
+                  </details>
                 </li>
               ))
             }
@@ -91,16 +97,20 @@ const gateScript = await buildGateScript()
             {
               site.projects.map((item) => (
                 <li>
-                  <p class="entry-line">
-                    <span class="entry-name">{item.name}</span>
-                    <span class="entry-years">{item.years}</span>
-                  </p>
-                  <p>{item.summary}</p>
-                  {item.url && (
-                    <p class="entry-url">
-                      <a href={item.url}>{item.url}</a>
-                    </p>
-                  )}
+                  <details class="fold">
+                    <summary>
+                      <span class="entry-line">
+                        <span class="entry-name">{item.name}</span>
+                        <span class="entry-years">{item.years}</span>
+                      </span>
+                    </summary>
+                    <p>{item.summary}</p>
+                    {item.url && (
+                      <p class="entry-url">
+                        <a href={item.url}>{item.url}</a>
+                      </p>
+                    )}
+                  </details>
                 </li>
               ))
             }
