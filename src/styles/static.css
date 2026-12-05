@@ -166,22 +166,44 @@ body {
   initial-value: 0deg;
 }
 
+@property --sheen-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -70deg;
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--sheen-angle),
+    rgba(255, 255, 255, 0) 32%,
+    rgba(255, 255, 255, 0.55) 48%,
+    rgba(255, 255, 255, 0) 64%
+  );
+  mix-blend-mode: soft-light;
+  animation: sheen-travel 16s linear infinite;
+}
+
 .page::after {
   content: "";
   position: absolute;
-  inset: -1px;
+  inset: 0;
   z-index: 2;
-  padding: 2px;
+  padding: 1.5px;
   pointer-events: none;
+  border-radius: inherit;
   background: conic-gradient(
-    from var(--rim-angle),
-    rgba(255, 255, 255, 0.2) 0deg,
-    #fff 24deg,
-    rgba(190, 236, 255, 0.72) 48deg,
-    rgba(255, 255, 255, 0.16) 92deg,
-    rgba(255, 255, 255, 0.08) 180deg,
-    rgba(255, 176, 214, 0.45) 248deg,
-    rgba(255, 255, 255, 0.2) 360deg
+    from var(--rim-angle) at 50% 50%,
+    #fff 0deg,
+    rgba(255, 255, 255, 0.2) 32deg,
+    transparent 78deg,
+    transparent 282deg,
+    rgba(255, 255, 255, 0.2) 328deg,
+    #fff 360deg
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -191,7 +213,7 @@ body {
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   mask-composite: exclude;
-  animation: rim-travel 14s linear infinite;
+  animation: rim-travel 11s linear infinite;
 }
 
 @keyframes rim-travel {
@@ -200,7 +222,14 @@ body {
   }
 }
 
+@keyframes sheen-travel {
+  to {
+    --sheen-angle: 290deg;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .page::before,
   .page::after {
     animation: none;
   }
