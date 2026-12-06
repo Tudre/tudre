@@ -14,8 +14,14 @@ const gateScript = await buildGateScript()
     <title>{site.name}</title>
     <meta name="description" content={site.tagline} />
     <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <style is:inline>
-      html { background: #6eb3ec; color: #1c1915; }
+      html { background: #2962ba; color: #09162c; }
       .page { display: none; }
       html[data-view="static"] .page { display: block; }
       html[data-view="static"] #enhance-root { display: none; }
@@ -49,28 +55,38 @@ const gateScript = await buildGateScript()
         </div>
       </div>
     </div>
-    <div class="page">
+    <div id="bubble-card" class="page">
+      <div class="bubble-optics" aria-hidden="true">
+        <div class="bubble-film"></div>
+        <div class="bubble-rim-halo"></div>
+        <div class="bubble-specular"></div>
+        <div class="bubble-glint"></div>
+      </div>
       <a class="skip" href="#about">Skip to content</a>
       <header>
-        <h1><a class="name" href="#about">{site.name}</a></h1>
-        <nav aria-label="Site">
-          <a href="#about">About</a>
-          <a href="#work">Work</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a class="try" href="/?enhanced=1">Enhanced version</a>
+        <h1><a id="site-title" class="name" href="#about">{site.name}</a></h1>
+        <div class="header-bar">
+          <nav aria-label="Site">
+            <a id="nav-about" href="#about">About</a>
+            <a id="nav-work" href="#work">Work</a>
+            <a id="nav-contact" href="#contact">Contact</a>
+          </nav>
+          <a id="try-enhanced" class="try" href="/?enhanced=1">Enhanced version</a>
+        </div>
       </header>
       <main>
         <section id="about">
-          <details class="fold">
+          <details id="fold-about" class="fold">
             <summary><h2>About</h2></summary>
-            {site.about.map((paragraph) => <p>{paragraph}</p>)}
+            <div class="fold-body">
+              {site.about.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
           </details>
         </section>
         <section id="work">
           <h2>Work</h2>
           <h3>Companies</h3>
-          <ul>
+          <ul class="entry-list entry-list-companies">
             {
               site.companies.map((item) => (
                 <li>
@@ -78,22 +94,24 @@ const gateScript = await buildGateScript()
                     <summary>
                       <span class="entry-line">
                         <span class="entry-name">{item.name}</span>
-                        <span class="entry-years">{item.years}</span>
+                        {item.years && <span class="entry-years">{item.years}</span>}
                       </span>
                     </summary>
-                    <p>{item.summary}</p>
-                    {item.url && (
-                      <p class="entry-url">
-                        <a href={item.url}>{item.url}</a>
-                      </p>
-                    )}
+                    <div class="fold-body">
+                      <p>{item.summary}</p>
+                      {item.url && (
+                        <p class="entry-url">
+                          <a href={item.url}>{item.url}</a>
+                        </p>
+                      )}
+                    </div>
                   </details>
                 </li>
               ))
             }
           </ul>
           <h3>Projects</h3>
-          <ul>
+          <ul class="entry-list entry-list-projects">
             {
               site.projects.map((item) => (
                 <li>
@@ -101,15 +119,17 @@ const gateScript = await buildGateScript()
                     <summary>
                       <span class="entry-line">
                         <span class="entry-name">{item.name}</span>
-                        <span class="entry-years">{item.years}</span>
+                        {item.years && <span class="entry-years">{item.years}</span>}
                       </span>
                     </summary>
-                    <p>{item.summary}</p>
-                    {item.url && (
-                      <p class="entry-url">
-                        <a href={item.url}>{item.url}</a>
-                      </p>
-                    )}
+                    <div class="fold-body">
+                      <p>{item.summary}</p>
+                      {item.url && (
+                        <p class="entry-url">
+                          <a href={item.url}>{item.url}</a>
+                        </p>
+                      )}
+                    </div>
                   </details>
                 </li>
               ))
@@ -118,7 +138,7 @@ const gateScript = await buildGateScript()
         </section>
         <section id="contact">
           <h2>Contact</h2>
-          <ul>
+          <ul class="contact-list">
             {
               site.contact.map((link) => (
                 <li>
@@ -133,7 +153,9 @@ const gateScript = await buildGateScript()
     <div id="enhance-root"></div>
     <script>
       import { boot } from '../enhance/load';
+      import { initBubble } from '../enhance/bubble';
       boot();
+      initBubble();
     </script>
   </body>
 </html>
