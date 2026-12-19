@@ -48,7 +48,7 @@ export const site: Site = {
       name: 'Animula',
       years: 'Jan 2026–May 2026',
       summary:
-        'On-device AI voice assistant in active development. It runs fully offline on an NVIDIA Jetson Orin Nano (8 GB), on a carrier board designed in Altium, with no network path for audio or transcripts to leave the device. On 6 Dec 2026, on L4T R39.2.2 in MAXN_SUPER, over 23 counted turns, Qwen3.5-4B decodes at 15.4 tokens/s (p50) on llama.cpp (Q4_K_M) and 21.5 tokens/s (p50) on TensorRT-Edge-LLM (GPTQ INT4). Time to first token is 248.77 ms (p50) on llama.cpp and 165.64 ms (p50) on TensorRT-Edge-LLM.',
+        'On-device AI voice assistant in active development. It runs fully offline on an NVIDIA Jetson Orin Nano (8 GB), on a carrier board designed in Altium, with no network path for audio or transcripts to leave the device. On 19 Dec 2026, on L4T R39.2.2 in MAXN_SUPER, Nanbeige4.3-3B (Q4_K_M) with DFlash2 passed a synthetic context test twice at a 23,552-token window. Over 20 warm lookups, time to first token was 512.14 ms (p50) and 513.86 ms (p50), and decode was 22.5 tokens/s (p50) and 22.48 tokens/s (p50). Those rates are from copying short identifiers, not conversational answers.',
       url: 'https://github.com/Tudre/Animula',
     },
     {
